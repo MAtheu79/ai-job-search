@@ -71,19 +71,31 @@ Write a single self-contained HTML file. All CSS is inline in a `<style>` block.
 
 ### Design spec
 
-- **Colour palette:** CSS custom properties. Status colours:
-  - Active: `#3b82f6` (blue)
-  - Interview: `#f59e0b` (amber)
-  - Offer: `#8b5cf6` (purple)
-  - Hired: `#22c55e` (green)
-  - Rejected/Closed: `#ef4444` (red)
-- **Font:** system-ui stack, no web fonts
-- **Stat cards:** white background, subtle shadow, large bold number, label below, left border in status colour
-- **Charts:** contained in a 2-column grid on wide screens, stacked on narrow
+The visual language follows **`assets/design/notion/DESIGN.md`** (a Notion-inspired design system: warm greys, pastel tags, sober 8–12px radii). Read its Colors, Typography, Elevation, Shapes, Badges and Do's/Don'ts sections before writing the CSS. The tokens below are the ones this dashboard needs; where this list and the DESIGN.md disagree, this list wins (it adapts the marketing-site system to an offline data page).
+
+- **Colour palette:** CSS custom properties named after the DESIGN.md tokens.
+  - Page background `--surface: #f6f5f4`; cards and table `--canvas: #ffffff`
+  - Borders `--hairline: #e5e3df`, row dividers `--hairline-soft: #ede9e4`, inputs `--hairline-strong: #c8c4be`
+  - Text: headings/numbers `--ink: #1a1a1a`, body `--charcoal: #37352f`, secondary `--slate: #5d5b54`, labels `--steel: #787671`
+  - Accent (focus ring, links, active filter) `--primary: #5645d4`; never use it for body text or large backgrounds
+- **Status colours** — a solid colour for chart marks and card accents, plus a pastel tint + deep text pair for badges:
+
+  | Bucket | Solid (charts) | Badge background | Badge text |
+  |---|---|---|---|
+  | Active | `#0075de` | `#dcecfa` | `#005bab` |
+  | Interview | `#dd5b00` | `#ffe8d4` | `#793400` |
+  | Offer | `#5645d4` | `#e6e0f5` | `#391c57` |
+  | Hired | `#1aae39` | `#d9f3e1` | `#146c2a` |
+  | Rejected/Closed | `#e03131` | `#fde0ec` | `#a02e6d` |
+
+- **Font:** `Inter, -apple-system, system-ui, "Segoe UI", Helvetica, sans-serif` — a local-font stack only, no web-font download. Headings weight 600 with slight negative tracking (page title 28px / -0.5px), body 14px weight 400 line-height 1.5, labels 11px weight 600 uppercase with 1px letter-spacing in `--steel`
+- **Shapes & elevation:** cards radius 12px with `1px solid var(--hairline)` and no shadow (flat, Notion level 0); hover lifts to `rgba(15,15,15,0.04) 0 1px 2px`. Inputs and selects radius 8px, height 36px, `--hairline-strong` border, `2px solid var(--primary)` on focus. Badges radius 6px (tag chips), never pill buttons
+- **Stat cards:** canvas background, flat bordered card, uppercase label on top, large 32px weight-600 number in `--ink` below, a small 8px dot in the status colour beside the label (instead of a thick coloured border)
+- **Charts:** contained in a 2-column grid on wide screens, stacked on narrow; chart text in `--slate`, gridlines/tracks in `--hairline-soft`, bars with 4px rounded ends
 - **Table:**
-  - Alternating row shading
-  - Status column uses a coloured pill/badge
-  - `source` column renders as a hyperlink if the value is a URL (starts with `http`)
+  - Flat rows separated by `--hairline-soft` dividers, row hover `--surface-soft: #fafaf9` (no zebra striping); header row uses the uppercase label style; the Date column never wraps (`white-space: nowrap`)
+  - Status column uses a tag badge with the pastel pair from the table above
+  - `source` column renders as a hyperlink (colour `--primary`) if the value is a URL (starts with `http`)
   - Empty cells render as `—`
   - Client-side filter: a text search input filters rows across company + role + sector; the status and sector dropdowns filter independently; all three combine (AND)
   - Rows are sorted newest-first by default (by `date` descending, then alphabetically by company)
